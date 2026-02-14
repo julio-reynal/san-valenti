@@ -1,18 +1,108 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-    // ═══ INTRO SCREEN ═══
+    // ═══ VARIABLES ═══
     const intro = document.getElementById('introScreen');
+    const musicContainer = document.getElementById('musicContainer');
+    const musicToggle = document.getElementById('musicToggle');
+    const bgMusic = document.getElementById('bgMusic');
+    const playBtn = document.getElementById('playBtn');
+    const progressBar = document.getElementById('progressBar');
+    const currTimeEl = document.getElementById('currTime');
+    const durTimeEl = document.getElementById('durTime');
+    const vinylRecord = document.getElementById('vinylRecord');
+
+    // ═══ INTRO LOGIC (TRIGGER AUDIO) ═══
     if (intro) {
         intro.addEventListener('click', () => {
-            // Hide intro
+            // 1. Hide Intro
             intro.classList.add('hide');
             setTimeout(() => intro.style.display = 'none', 1000);
+
+            // 2. Launch Confetti
             launchConfetti();
+
+            // 3. Play Music
+            if (bgMusic) {
+                bgMusic.volume = 0.5;
+                bgMusic.play().then(() => {
+                    // Start playing but DON'T expand player automatically
+                    // Just show the play state in the collapsed UI controls if any
+
+                    if (playBtn) playBtn.innerHTML = '❚❚';
+                    if (vinylRecord) vinylRecord.classList.add('playing');
+                }).catch(e => console.log("Audio play error:", e));
+            }
         });
     }
 
-    // ═══ INTRO PARTICLES ═══
+    // ═══ MUSIC PLAYER CONTROLS ═══
+    // Toggle Container
+    if (musicToggle && musicContainer) {
+        musicToggle.addEventListener('click', () => {
+            musicContainer.classList.toggle('active');
+            musicToggle.textContent = musicContainer.classList.contains('active') ? '✕' : '♫';
+        });
+    }
+
+    // Play/Pause Button
+    if (playBtn && bgMusic) {
+        playBtn.addEventListener('click', () => {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                playBtn.innerHTML = '❚❚';
+                if (vinylRecord) vinylRecord.classList.add('playing');
+            } else {
+                bgMusic.pause();
+                playBtn.innerHTML = '▶';
+                if (vinylRecord) vinylRecord.classList.remove('playing');
+            }
+        });
+    }
+
+    // Update Progress Bar & Time
+    if (bgMusic && progressBar) {
+        // Set Duration when metadata loads
+        bgMusic.addEventListener('loadedmetadata', () => {
+            const duration = bgMusic.duration;
+            if (!isNaN(duration)) {
+                progressBar.max = duration;
+                if (durTimeEl) durTimeEl.textContent = formatTime(duration);
+            }
+        });
+
+        bgMusic.addEventListener('timeupdate', () => {
+            const { currentTime, duration } = bgMusic;
+            if (!isNaN(duration)) {
+                progressBar.value = currentTime;
+
+                // Update Time Text
+                if (currTimeEl) currTimeEl.textContent = formatTime(currentTime);
+                // Fallback for duration if not set
+                if (durTimeEl && (durTimeEl.textContent === '--:--' || durTimeEl.textContent === '')) {
+                    durTimeEl.textContent = formatTime(duration);
+                    progressBar.max = duration;
+                }
+            }
+        });
+
+        // Seek Functionality
+        progressBar.addEventListener('input', () => {
+            bgMusic.currentTime = progressBar.value;
+        });
+    }
+
+    // Format Time Helper (mm:ss)
+    function formatTime(time) {
+        if (isNaN(time)) return '0:00';
+        const min = Math.floor(time / 60);
+        const sec = Math.floor(time % 60);
+        return `${min}:${sec < 10 ? '0' + sec : sec}`;
+    }
+
+    // ═══ VISUAL EFFECTS (Particles, Hearts, etc.) ═══
+
+    // Intro Particles
     const introParticles = document.getElementById('introParticles');
     if (introParticles) {
         for (let i = 0; i < 40; i++) {
@@ -26,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // ═══ FLOATING HEARTS ═══
+    // Floating Hearts Background
     const heartsBg = document.getElementById('heartsBg');
     const heartSymbols = ['❤️', '💕', '💗', '💖', '🩷', '♥', '💘'];
     function createFloatingHeart() {
@@ -43,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     setInterval(createFloatingHeart, 700);
 
-    // ═══ CURSOR TRAIL ═══
+    // Cursor Trail
     document.addEventListener('mousemove', (e) => {
         const trail = document.createElement('div');
         trail.className = 'cursor-trail';
@@ -60,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => trail.remove(), 900);
     });
 
-    // ═══ SPARKLES ON HERO ═══
+    // Sparkles
     const sparklesEl = document.getElementById('sparkles');
     if (sparklesEl) {
         for (let i = 0; i < 25; i++) {
@@ -74,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // ═══ SCROLL REVEAL CARDS ═══
+    // ═══ SCROLL ANIMATIONS ═══
     const cards = document.querySelectorAll('.card');
     const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry, i) => {
@@ -106,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
         typeObserver.observe(typingEl);
     }
 
-    // ═══ COUNTDOWN TO FEB 14 ═══
+    // ═══ COUNTDOWN ═══
     function updateCountdown() {
         const cDays = document.getElementById('cDays');
         if (!cDays) return;
@@ -151,7 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
         lightbox.addEventListener('click', () => lightbox.classList.remove('active'));
     }
 
-    // ═══ CONFETTI ═══
+    // ═══ UTILS: CONFETTI ═══
     function launchConfetti() {
         const container = document.getElementById('confettiContainer');
         if (!container) return;

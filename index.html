@@ -51,12 +51,46 @@
   </div>
 
   <!-- ═══ SPOTIFY PLAYER ═══ -->
-  <div
-    style="position: fixed; bottom: 20px; left: 20px; z-index: 1000; width: 300px; height: 80px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); overflow: hidden;">
-    <iframe style="border-radius:12px; position: absolute; top: -72px;"
-      src="https://open.spotify.com/embed/track/3xrpI0GqWNMjMDOdXUOnK3?utm_source=generator&theme=0" width="100%"
-      height="152" frameBorder="0" allowfullscreen=""
-      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  <!-- ═══ CUSTOM AUDIO PLAYER ═══ -->
+  <!-- ═══ CUSTOM AUDIO PLAYER (ENHANCED) ═══ -->
+  <div class="music-container" id="musicContainer">
+    <button class="music-toggle" id="musicToggle">♫</button>
+    <div class="custom-player">
+      <audio id="bgMusic" loop>
+        <source
+          src="js/HA-ASH%20-%20Lo%20Aprend%C3%AD%20de%20Ti%20(Primera%20Fila%20-%20Hecho%20Realidad%20%5BEn%20Vivo%5D).mp3"
+          type="audio/mpeg">
+      </audio>
+
+      <div class="player-row">
+        <!-- Vinyl Icon -->
+        <div class="vinyl-wrapper">
+          <div class="vinyl-record" id="vinylRecord">
+            <div class="vinyl-center"></div>
+          </div>
+        </div>
+
+        <!-- Info & Controls -->
+        <div class="player-main">
+          <div class="player-info">
+            <span class="song-title">Lo Aprendí de Ti</span>
+            <span class="song-artist">Ha-Ash</span>
+          </div>
+
+          <div class="player-progress">
+            <span id="currTime">0:00</span>
+            <input type="range" id="progressBar" value="0" min="0" max="100">
+            <span id="durTime">--:--</span>
+          </div>
+
+          <div class="player-controls">
+            <button class="control-btn prev-btn">⏮</button>
+            <button class="play-btn" id="playBtn">▶</button>
+            <button class="control-btn next-btn">⏭</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ═══ MAIN CONTENT ═══ -->
