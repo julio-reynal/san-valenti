@@ -177,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
     cards.forEach(c => observer.observe(c));
 
     // ═══ TYPING EFFECT ═══
-    const message = "Carmen Daniela, desde que llegaste a mi vida todo cambió para bien. Eres la razón de mis sonrisas, la dueña de mis suspiros y la persona con la que quiero compartir cada segundo. No existe un lugar en el mundo donde no quiera estar si tú estás ahí. Te amo infinitamente, hoy y siempre.";
+    const message = "Carmen Daniella, desde que llegaste a mi vida todo cambió para bien. Eres la razón de mis sonrisas, la dueña de mis suspiros y la persona con la que quiero compartir cada segundo. No existe un lugar en el mundo donde no quiera estar si tú estás ahí. Te amo infinitamente, hoy y siempre.";
     const typingEl = document.getElementById('typingText');
     let charIndex = 0;
 
